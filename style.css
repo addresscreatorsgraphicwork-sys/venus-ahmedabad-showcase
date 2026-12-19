@@ -1,0 +1,140 @@
+@font-face{font-family:Gloock;src:url(4.ttf)}
+@font-face{font-family:Epilogue;src:url(0.ttf);font-weight:400}
+@font-face{font-family:Epilogue;src:url(1.ttf);font-weight:500}
+@font-face{font-family:Epilogue;src:url(2.ttf);font-weight:600}
+@font-face{font-family:Epilogue;src:url(3.ttf);font-weight:700}
+*{box-sizing:border-box}
+:root{scroll-behavior:smooth;--paper:#f6f4ee;--ink:#23221f;--rule:#dcd8ce;--brass:#80653d;--shadow:0 2px #dcd9d2,0 5px #fff,0 9px 13px -5px #382a1824,0 30px 48px -17px #49331942;--serif:Gloock,Georgia,serif}
+body{margin:0;font:500 15px Epilogue,sans-serif;color:var(--ink);background:white}
+canvas{position:absolute;width:100%;height:100svh;pointer-events:none;z-index:1;mask-image:linear-gradient(90deg,#000,transparent 45%,transparent 55%,#000)}
+main{overflow:clip}
+img,video{display:block;width:100%}
+a,button{color:inherit;background:none;border:none;padding:0;font:inherit;text-decoration:none;cursor:pointer;transition:.3s}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header,.brands,nav,.btn,.label,.controls,.ticket,.ticket>*,.actions,.explore,.reel button,footer{display:flex;align-items:center}
+#invite{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100svh;position:relative;background:radial-gradient(ellipse at 50% 33%,white 22%,#faf9f6 61%,#eeeae1);padding:0 0 2.7vh}
+#invite>*{z-index:2}
+header{width:91%;justify-content:space-between;padding:2.8vh 0;gap:3vw;font-size:14px;border-bottom:1px solid var(--rule)}
+.brands{gap:1.35vw}
+.brands>img{width:clamp(95px,8.2vw,170px)}
+.brands:before{content:"";width:1px;height:30px;background:var(--rule);order:1}
+.brands span{width:clamp(145px,12vw,220px);aspect-ratio:4.85;position:relative;overflow:hidden;order:2}
+.brands span img{position:absolute;width:125%;left:-17.84%;top:-231%;filter:brightness(.11)}
+nav{gap:2.6vw}
+nav a:hover,.explore:hover,.ticket a:first-of-type:hover,footer a:hover{color:var(--brass)}
+.btn{display:inline-flex;justify-content:center;gap:11px;font-size:14px;padding:16px 24px;border-radius:50px;background:linear-gradient(155deg,#403f39,#191815);border:1px solid #201e19;color:white;box-shadow:0 7px 16px #3025131c,inset 0 1px 1px #fffc;white-space:nowrap}
+header .btn{padding:13px 21px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #30251336}
+.label,.explore,h3,footer{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;gap:14px}
+.label{color:var(--brass)}
+.label:before,.intro .label:after{content:"";width:40px;height:1px;background:#bda781}
+.intro .label{justify-content:center}
+h1,h2{font:400 5.7vw/1.06 var(--serif);letter-spacing:-.042em;margin:0}
+.intro{padding:5vh 0;text-align:center;width:48%}
+h1{font-size:min(12.4vw,17.5vh);margin:2.8vh 0 3.7vh;line-height:.94}
+h1 span{display:block;animation:focus 1.25s cubic-bezier(.18,.78,.2,1) both}
+h1 span+span,em{font-style:normal;color:#816b4c;transform:skew(-10deg);display:block}
+h1 span+span{animation-delay:.21s}
+.intro h2{font:600 clamp(19px,2.05vw,44px)/1.25 Epilogue;letter-spacing:-.045em;animation:focus 1s .45s both}
+p{font-weight:400;color:#56534d;line-height:1.73;font-size:clamp(16px,1.18vw,22px)}
+.intro p{margin:12px auto 0;animation:focus 1s .6s both;font-size:clamp(14px,1.12vw,24px)}
+.stage{position:absolute;top:44%;left:0;width:100%;pointer-events:none}
+.gallery,.reel{width:22vw;position:absolute;top:0;translate:0 -50%;pointer-events:auto;perspective:1200px}
+.gallery{left:3%;rotate:-7deg;aspect-ratio:.86;touch-action:pan-y;animation:arrive 1.3s .28s both}
+.reel{right:3%;rotate:7deg;animation:arrive 1.3s .48s both}
+.card,.ticket,.photo,.stay,.controls,.city span,.hotel span,.detail span{border:1px solid #fffffff5;background:linear-gradient(135deg,#ffffffed,#fffdf8a6);backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.card,.photo{padding:3.4%;border-radius:18px;transform:perspective(1200px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .35s ease-out}
+.gallery .card{position:absolute;inset:0;width:100%;height:100%;transition:rotate .7s,translate .7s,scale .7s;overflow:hidden;background:#fff}
+.card:after,.photo:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--shine,20%) 0%,#ffffff42,transparent 54%)}
+.gallery img,.reel video{height:87%;object-fit:cover;border-radius:11px}
+.gallery span,.reel button:last-child{display:block;font-size:clamp(11px,1vw,20px);padding:5% 0 0;text-align:center;font-weight:500}
+[data-slot="0"]{z-index:3}
+[data-slot="1"]{z-index:2;rotate:7deg;translate:3% -3%}
+[data-slot="2"]{z-index:1;rotate:13deg;translate:6% -6%;scale:.96}
+.controls{pointer-events:auto;position:absolute;left:14%;translate:-50% 0;top:15vw;padding:4px;gap:12px;border-radius:50px;font-size:11px;box-shadow:0 8px 24px #362a1814}
+.controls button,#toggle{width:33px;height:33px;border-radius:50%;background:#fff8;font:20px Arial}
+.controls button:hover{background:var(--ink);color:white}
+.reel .card{position:relative;aspect-ratio:.86;background:#fff}
+.reel video{width:100%}
+.reel button:last-child{display:flex;justify-content:center;gap:7px;width:100%}
+#toggle{position:absolute;top:8%;right:9%;background:#15120e77;color:white;border:1px solid #fffa;justify-content:center;font-size:15px;backdrop-filter:blur(8px)}
+.ticket{gap:3vw;padding:17px 22px 17px 32px;border-radius:24px;box-shadow:0 20px 42px -14px #57492f26,inset 0 2px 3px white}
+.ticket>div,.ticket>a:first-of-type{font-size:17px;font-weight:600;gap:14px}
+.ticket>div svg{width:29px;height:29px;color:var(--brass)}
+.ticket img{width:64px;height:48px;object-fit:cover;border-radius:12px}
+.ticket>a:first-of-type{border-left:1px solid var(--rule);padding-left:3vw}
+small{display:block;font-size:13px;font-weight:400;margin-top:6px}
+.explore{font-size:10px;margin-top:3vh}
+b{font:20px Arial;animation:bob 1.8s infinite alternate}
+.feature,#venue{padding:8vw 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw}
+.feature h2,#venue h2{margin:24px 0}
+.feature p:last-of-type{margin-bottom:30px}
+.city,.detail,.hotel{position:relative;overflow:hidden;border-radius:20px}
+.city img,.detail img,.hotel img{object-fit:cover;transition:transform 1.3s}
+.city img{aspect-ratio:1/1.08;object-position:60% center}
+.city:hover img,.detail:hover img,.hotel:hover img{transform:scale(1.05)}
+.city span,.detail span,.hotel span{position:absolute;bottom:20px;right:20px;padding:14px 20px;border-radius:40px;box-shadow:none;font-size:13px}
+#about,#venue{background:var(--paper)}
+#about{align-items:start}
+.portrait{position:sticky;top:7vh}
+#about h2{font-size:4.1vw}
+.detail{width:95%;margin-top:12px}
+.detail img{aspect-ratio:1.6;object-position:50% 25%}
+h3{border-bottom:1px solid var(--rule);padding-bottom:20px;margin:0 0 28px}
+#about .signature{font:400 clamp(23px,2.05vw,48px)/1.27 var(--serif);letter-spacing:-.02em;color:var(--brass);padding-top:25px;border-top:1px solid var(--rule);margin-bottom:0}
+.photo{width:80%;justify-self:center;rotate:-4deg;position:relative;background:var(--paper)}
+.photo img{border-radius:12px}
+#plan h2{color:#715d40}
+#venue{gap:0;grid-template-columns:56% 44%}
+.hotel img{aspect-ratio:1.07}
+.hotel span{font-size:23px;padding:11px 16px}
+.stay{position:relative;border-radius:26px;padding:4vw;margin-left:-6vw;background:linear-gradient(140deg,#ffffffed,#ffffffe0)}
+.stay img{width:125px;mix-blend-mode:multiply}
+.stay h2{font-size:5.1vw}
+.actions{gap:12px;margin-top:26px;flex-wrap:wrap}
+.light{background:white;border-color:var(--rule);color:var(--ink)}
+footer{padding:28px 6vw;justify-content:space-between;font-size:10px}
+dialog{border:0;padding:0;background:transparent;overflow:visible;max-width:92vw}
+dialog::backdrop{background:#211e19c9;backdrop-filter:blur(15px)}
+dialog img,dialog video{max-height:80svh;width:auto;max-width:92vw;border-radius:15px}
+dialog video{width:90vw;aspect-ratio:16/9;object-fit:contain;background:black}
+dialog button{position:absolute;right:0;top:-45px;background:white;width:36px;height:36px;border-radius:50%;font-size:26px}
+.entered{animation:focus 1s both}
+@keyframes focus{from{opacity:0;filter:blur(22px);transform:translateY(35px) scale(.92)}}
+@keyframes arrive{from{opacity:0;rotate:0deg;transform:translateY(50px) scale(.85);filter:blur(12px)}}
+@keyframes bob{to{transform:translateY(5px)}}
+@media(max-width:1100px){nav{gap:1.6vw;font-size:12px}.ticket{gap:2vw}.ticket>a:first-of-type{padding-left:2vw}}
+@media(max-width:960px){nav{display:none}}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+#invite{padding:0 0 18px}
+header{width:91%;padding:19px 0}.brands>img{width:min(18vw,115px)}.brands span{width:min(28vw,180px)}.brands:before{height:24px}
+header .btn{font-size:10px;padding:10px;gap:6px}header svg{width:15px;height:15px}
+.label,.explore{font-size:9px}
+.intro{padding:28px 0 0;width:100%}
+h1{font-size:12.4vw;margin:17px auto}
+h1 span,h1 span+span{display:inline-block}
+.intro h2{font-size:4.75vw}.intro p{font-size:14px;max-width:300px;margin:8px auto}
+.stage{position:relative;top:auto;width:min(94vw,615px);aspect-ratio:1.52;margin:7vw auto 0}
+.gallery,.reel{width:43%;top:0;translate:none}
+.gallery{rotate:-5deg}.reel{rotate:5deg}
+.controls{left:50%;gap:8px;font-size:10px;padding:3px;top:auto;bottom:0}
+.controls button,#toggle{width:27px;height:27px;font-size:15px}
+.gallery span,.reel button:last-child{font-size:clamp(9px,2.45vw,14px);padding-top:4%;gap:3px}
+.reel button:last-child svg{width:14px;height:14px}
+.card{border-radius:12px}.gallery img,.reel video{border-radius:8px;height:85%}
+.ticket{display:grid;grid-template-columns:auto auto;width:min(92%,475px);padding:16px;gap:16px 6px;border-radius:22px;margin-top:14px}
+.ticket .btn{grid-column:1/-1}
+.ticket>div,.ticket>a:first-of-type{font-size:13px;gap:7px}.ticket img{width:37px;height:36px}.ticket>div svg{width:20px}
+small{font-size:10px}.btn{font-size:12px;padding:13px 16px;gap:7px}
+.feature,#venue{grid-template-columns:1fr;padding:65px 7%;gap:32px}
+.feature h2,.stay h2{font-size:11vw}
+#about h2{font-size:8.5vw}.portrait{position:static}.detail{width:100%}
+.city img,.hotel img{aspect-ratio:1.45}
+.photo{order:2;max-width:400px}
+.stay{margin:-65px auto 0;width:96%;padding:30px 3vw;text-align:center;border-radius:20px}
+.hotel span{top:12px;bottom:auto;right:12px}
+.stay img{margin:auto;width:100px}.stay p{font-size:14px}.actions{justify-content:center;gap:6px}
+footer{font-size:8px;letter-spacing:.07em}
+}
+@media(max-width:370px){.ticket>div svg{display:none}.actions .btn{padding:12px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

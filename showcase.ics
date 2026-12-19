@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Venus Group//Showcase//EN
+BEGIN:VEVENT
+UID:venus-20261220-gurgaon@addresscreators.local
+DTSTAMP:20261219T080000Z
+DTSTART:20261220T053000Z
+DTEND:20261220T143000Z
+SUMMARY:Ahmedabad Investment Showcase by Venus Group
+LOCATION:The Westin\, Gurgaon
+URL:https://maps.app.goo.gl/7HY4tqZZ8X2DmCQ49
+DESCRIPTION:Directions https://maps.app.goo.gl/7HY4tqZZ8X2DmCQ49
+END:VEVENT
+END:VCALENDAR
